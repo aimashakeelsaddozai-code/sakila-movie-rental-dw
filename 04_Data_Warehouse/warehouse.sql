@@ -189,6 +189,10 @@ CREATE INDEX idx_dim_store_nk              ON dim_store(store_id);
 CREATE INDEX idx_dim_staff_nk              ON dim_staff(staff_id);
 CREATE INDEX idx_dim_actor_nk              ON dim_actor(actor_id);
 
+CREATE INDEX idx_fact_inv_film_date      ON fact_inventory_daily(film_key, snapshot_date_key);  --from the indexing tests: one film's stock history
+CREATE INDEX idx_fact_rental_late        ON fact_rental(rental_date_key, film_key) WHERE is_late = 1;  --partial index, only late rentals
+CREATE INDEX idx_fact_payment_date_cov   ON fact_payment(payment_date_key) INCLUDE (store_key, amount);  --covering index for revenue by date
+
 COMMIT;  --done
 
 SELECT table_schema, table_name, table_type  --list what got created
