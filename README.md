@@ -72,6 +72,7 @@ Full details are in `01_Project_Documentation`.
 05_Analytics/
     Views.sql               Reporting views in project_reporting (run this first)
     Analytical_Queries.sql  Answers to the 14 business questions
+    Indexing.sql            Indexing experiments and EXPLAIN ANALYZE benchmarks
     OLAP.sql                OLAP queries with ROLLUP and CUBE
 06_Dashboard/
     PowerBI.pbix            Power BI dashboard (Phase 3)
